@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>儒果想打球 — 6/1 圓山花博 匹克球同樂會</title>
+  <meta name="description" content="儒果想打球｜6/1 週一晚上 7-9 點｜圓山花博｜新手老手通通來！">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Fredoka:wght@500;700&display=swap');
+
+    :root {
+      --peach: #FFB085;
+      --lime: #B8E27C;
+      --butter: #FFE27A;
+      --sky: #6EC5FF;
+      --cream: #FFF8EC;
+      --ink: #1a1a1a;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Fredoka', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      color: var(--ink);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,176,133,0.25) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(184,226,124,0.25) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255,226,122,0.15) 0%, transparent 50%);
+    }
+
+    /* 小點點背景紋理 */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 標題字 — 歪斜彩色 */
+    .title-bounce span {
+      display: inline-block;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 10vw, 4.2rem);
+      line-height: 1;
+      text-shadow: 3px 3px 0 var(--ink);
+      -webkit-text-stroke: 2px var(--ink);
+      padding: 0 2px;
+    }
+    .title-bounce span:nth-child(1) { color: #FFB085; transform: rotate(-6deg); }
+    .title-bounce span:nth-child(2) { color: #B8E27C; transform: rotate(4deg) translateY(-4px); }
+    .title-bounce span:nth-child(3) { color: #FFE27A; transform: rotate(-3deg); }
+    .title-bounce span:nth-child(4) { color: #6EC5FF; transform: rotate(6deg) translateY(-2px); }
+    .title-bounce span:nth-child(5) { color: #FF8FB1; transform: rotate(-5deg); }
+
+    /* 便條紙卡片 */
+    .note-card {
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .note-pink { background: #FFE4EC; }
+    .note-yellow { background: #FFF6C9; }
+    .note-green { background: #E2F4CB; }
+
+    /* 表單元素 */
+    .field-input {
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--ink);
+      outline: none;
+      width: 100%;
+      font-weight: 500;
+      transition: transform 0.1s, box-shadow 0.1s;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .field-input::placeholder { color: rgba(0,0,0,0.35); }
+    .field-input:focus {
+      background: #FFF6C9;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* 經驗選擇卡 */
+    .exp-card {
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: all 0.15s;
+    }
+    .exp-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    input.exp-radio:checked + .exp-card {
+      background: var(--butter);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    /* 送出按鈕 */
+    .btn-go {
+      background: linear-gradient(135deg, #FFB085 0%, #FF8FB1 100%);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding: 18px;
+      border-radius: 60px;
+      width: 100%;
+      border: 3px solid var(--ink);
+      cursor: pointer;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform 0.1s, box-shadow 0.1s;
+      letter-spacing: 0.05em;
+    }
+    .btn-go:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+    .btn-go:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn-go:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* 匹克球飛舞動畫 */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .floating { animation: float 3s ease-in-out infinite; }
+    .floating-2 { animation: float 3.5s ease-in-out infinite; animation-delay: 0.5s; }
+
+    .pickle-ball {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF3A0, #FFE27A 60%, #E6B800);
+      border: 3px solid var(--ink);
+      position: relative;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .pickle-ball::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(0,0,0,0.25) 3px, transparent 3px),
+        radial-gradient(circle at 55% 20%, rgba(0,0,0,0.25) 3px, transparent 3px),
+        radial-gradient(circle at 75% 40%, rgba(0,0,0,0.25) 3px, transparent 3px),
+        radial-gradient(circle at 30% 55%, rgba(0,0,0,0.25) 3px, transparent 3px),
+        radial-gradient(circle at 60% 65%, rgba(0,0,0,0.25) 3px, transparent 3px),
+        radial-gradient(circle at 45% 80%, rgba(0,0,0,0.25) 3px, transparent 3px);
+    }
+
+    /* 貼紙徽章 */
+    .badge {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transform: rotate(-3deg);
+    }
+
+    /* 擬聲詞 */
+    .boom-text {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      -webkit-text-stroke: 2px var(--ink);
+      color: #fff;
+      text-shadow: 3px 3px 0 var(--ink);
+      position: absolute;
+      font-size: 1.6rem;
+      transform: rotate(-8deg);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 關鍵資訊條 */
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .info-icon {
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="max-w-md mx-auto px-5 py-8 md:py-12 relative" style="z-index:1">
+
+    <!-- ===== 海報主視覺 ===== -->
+    <div class="mb-6">
+      <img src="poster-story.png" alt="儒果想打球 活動海報"
+        class="w-full rounded-2xl"
+        style="border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);">
+    </div>
+
+    <!-- ===== 報名表單 ===== -->
+    <form id="regForm" class="note-card p-6 md:p-7 space-y-5" style="transform: rotate(0.5deg);">
+      <div class="text-center mb-2">
+        <h2 class="text-2xl font-black">✍️ 來報名！</h2>
+        <p class="text-sm text-gray-600 mt-1">填完就是儒果家族一份子 🎉</p>
+      </div>
+
+      <!-- 姓名 -->
+      <div>
+        <label class="block text-sm font-bold mb-1.5">姓名 <span class="text-pink-500">*</span></label>
+        <input type="text" name="name" required placeholder="你的大名" class="field-input">
+      </div>
+
+      <!-- 電話 -->
+      <div>
+        <label class="block text-sm font-bold mb-1.5">電話 <span class="text-pink-500">*</span></label>
+        <input type="tel" name="phone" required placeholder="0912-345-678" class="field-input">
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-sm font-bold mb-1.5">Email</label>
+        <input type="email" name="email" placeholder="選填，收確認通知用" class="field-input">
+      </div>
+
+      <!-- LINE ID -->
+      <div>
+        <label class="block text-sm font-bold mb-1.5">LINE ID</label>
+        <input type="text" name="line_id" placeholder="選填，方便找你揪團 🤙" class="field-input">
+      </div>
+
+      <!-- 經驗 -->
+      <div>
+        <label class="block text-sm font-bold mb-2">你的匹克球程度 <span class="text-pink-500">*</span></label>
+        <div class="grid grid-cols-2 gap-3">
+          <label>
+            <input type="radio" name="experience" value="沒玩過" required class="hidden exp-radio">
+            <div class="exp-card">
+              <div class="text-3xl mb-1">🌱</div>
+              <div class="font-black">純新手</div>
+              <div class="text-xs text-gray-600 mt-1">我連球拍都沒摸過</div>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="experience" value="玩過" class="hidden exp-radio">
+            <div class="exp-card">
+              <div class="text-3xl mb-1">🔥</div>
+              <div class="font-black">老鳥</div>
+              <div class="text-xs text-gray-600 mt-1">我可以！讓我上</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 備註 -->
+      <div>
+        <label class="block text-sm font-bold mb-1.5">想說什麼？</label>
+        <input type="text" name="note" placeholder="例：我朋友也想一起來、我怕熱" class="field-input">
+      </div>
+
+      <!-- 送出 -->
+      <button type="submit" id="submitBtn" class="btn-go mt-2">
+        🏓 衝一波！
+      </button>
+
+      <p class="text-center text-xs text-gray-500">送出後會顯示報名成功畫面</p>
+    </form>
+
+    <!-- ===== 報名成功 ===== -->
+    <div id="successMsg" class="note-card note-green p-8 text-center hidden" style="transform: rotate(-1deg);">
+      <div class="text-6xl mb-4">🎉</div>
+      <h2 class="text-3xl font-black mb-2">成功啦！</h2>
+      <p class="font-bold text-gray-700 mb-6">6/1 圓山花博，不見不散！</p>
+      <div class="text-left space-y-3 bg-white/60 rounded-xl p-5 border-2 border-black">
+        <div class="flex gap-3"><span class="font-black">📅</span><span>2026/6/1（週一）</span></div>
+        <div class="flex gap-3"><span class="font-black">🕖</span><span>晚上 7:00 – 9:00</span></div>
+        <div class="flex gap-3"><span class="font-black">📍</span><span>圓山花博</span></div>
+        <div class="flex gap-3"><span class="font-black">💰</span><span>現場繳費</span></div>
+      </div>
+      <p class="text-xs text-gray-600 mt-4">有事要取消請直接 LINE 主辦人 🙏</p>
+    </div>
+
+    <!-- ===== 已額滿 ===== -->
+    <div id="fullMsg" class="note-card note-pink p-8 text-center hidden" style="transform: rotate(-1deg);">
+      <div class="text-6xl mb-4">😭</div>
+      <h2 class="text-3xl font-black mb-2">額滿啦！</h2>
+      <p class="font-bold text-gray-700">下次手腳要再快一點喔 🏃‍♀️💨</p>
+    </div>
+
+    <!-- 頁尾 -->
+    <p class="text-center font-bold text-gray-500 text-xs mt-10">
+      © 2026 儒果想打球 · Made with 🏓 & ❤️
+    </p>
+  </div>
+
+  <script>
+    // ============================
+    // 設定區：換成你自己的 Google Apps Script 網址
+    // ============================
+    const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+    const MAX_SPOTS = 30;
+
+    // 頁面載入：靜默檢查是否額滿
+    async function checkFull() {
+      try {
+        const res = await fetch(SCRIPT_URL + '?action=count');
+        const data = await res.json();
+        if ((data.count || 0) >= MAX_SPOTS) {
+          document.getElementById('regForm').classList.add('hidden');
+          document.getElementById('fullMsg').classList.remove('hidden');
+        }
+      } catch (e) {
+        // 查不到就正常顯示表單
+      }
+    }
+
+    // 送出表單
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '送出中...';
+
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(payload).toString()
+        });
+
+        document.getElementById('regForm').classList.add('hidden');
+        document.getElementById('successMsg').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        alert('送出失敗，請再試一次或直接聯絡主辦人');
+        btn.disabled = false;
+        btn.textContent = '🏓 衝一波！';
+      }
+    });
+
+    checkFull();
+  </script>
+</body>
+</html>
